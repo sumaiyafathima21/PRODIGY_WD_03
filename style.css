@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Rajdhani', sans-serif; }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #f093fb, #f5576c, #4facfe);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.game-container {
+  background: rgba(0,0,0,0.85);
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  text-align: center;
+  color: #fff;
+  width: 360px;
+  position: relative;
+}
+
+h1 { font-size: 38px; margin-bottom: 10px; color: #ffe400; }
+
+#turn-indicator { margin-bottom: 20px; font-size: 18px; font-weight: 500; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 110px);
+  grid-template-rows: repeat(3, 110px);
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.cell {
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 0.4s ease;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  user-select: none;
+}
+
+.cell:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.08) rotate(-1deg);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* Strike line for winning combination */
+#strike-line {
+  position: absolute;
+  width: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #ff00f7, #00f7ff, #ffea00);
+  border-radius: 3px;
+  top: 0;
+  left: 0;
+  transform-origin: left center;
+  transition: all 0.5s ease;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(255,255,255,0.8);
+}
+
+#restart {
+  padding: 12px 22px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff00f7, #00f7ff);
+  color: #fff;
+  transition: all 0.4s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+#restart:hover {
+  transform: scale(1.05) rotate(-2deg);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffda79;
+  text-shadow: 0 0 6px rgba(0,0,0,0.5);
+}
